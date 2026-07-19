@@ -30,7 +30,11 @@ That's it.
 **System overhead minimized:**
 - All logging disabled (`r_Log=0`, `r_ProfileGPU=0`, `r_gpumarkers=0`, `r_DisplayInfo=0`)
 - `sys_cigprofile_json_enable_logging=0` + `sys_rad3_enable_logging=0` — CIG profiling and RAD telemetry off
-- 174 active CVars, backed by official Lumberyard CVarGroups tier data
+- 174 active CVars, individually traced and cross-checked against CIG's official tier data
+
+## How This Was Built
+
+Every CVar was sourced by decompiling the game's `data.p4k` archive and extracting CIG's official `CVarGroups` presets — the hidden tier tables the engine uses to map Low/Medium/High/Very High/Ultra quality levels to individual CVars. Each line was cross-checked against its tier group to confirm it stays within the High (tier 3) boundary and is whitelisted by the engine.
 
 ## FAQ
 
