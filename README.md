@@ -1,6 +1,6 @@
 # Yerts SCCT — Star Citizen Config Tweaks
 
-High Quality (Tier 3) `user.cfg` for Star Citizen. All CVars capped at CIG's official High preset values so the engine won't silently push your settings past High on powerful hardware.
+High Quality (Tier 3) `user.cfg` for Star Citizen. Improves performance, reduces stutters, cuts unnecessary post-processing, and lowers software overhead. All CVars capped at CIG's official High preset values so the engine won't silently push your settings past High on powerful hardware.
 
 ## Setup
 
@@ -16,10 +16,20 @@ That's it.
 
 ## What's Inside
 
-- 19 `sys_spec_*` hard-caps force every graphics subsystem to High (tier 3)
-- All CVars pinned to CIG's official High tier values from CVarGroups
-- Streaming/preload pipeline enabled (`e_PreloadMaterials`, `e_StatObjPreload`, `sys_PakStreamCache`, `sys_preload`, `e_StreamCgf`)
-- Post-process effects off, motion blur off, VSync off, FPS uncapped
+**Performance & smoothness:**
+- 19 `sys_spec_*` hard-caps force every graphics subsystem to High (tier 3) — prevents the engine from silently selecting Very High/Ultra behind your back
+- Streaming/preload pipeline enabled (`e_PreloadMaterials`, `e_StatObjPreload`, `sys_PakStreamCache`, `sys_preload`, `e_StreamCgf`) — reduces runtime asset streaming stutter
+- `e_occlusionlazyhideframes`, `r_shadowmaskstencilprepass`, `e_StatObjMerge`, `e_DynamicLightsMaxCount=32` — lower CPU draw-call overhead
+- `r_ConditionalRendering=2`, `r_CloudsUpdateAlways=0` — skip unnecessary GPU passes
+
+**Unnecessary post-processing removed:**
+- Motion blur, depth of field, film grain, chromatic aberration, lens flares, color grading, vignette — all off
+- `r_Sharpening=0` — no sharpening filter overhead
+- `r_HDRBloomRatio=0.15` — minimal bloom (prevents over-brightness while keeping glow)
+
+**System overhead minimized:**
+- All logging disabled (`r_Log=0`, `r_ProfileGPU=0`, `r_gpumarkers=0`, `r_DisplayInfo=0`)
+- `sys_cigprofile_json_enable_logging=0` + `sys_rad3_enable_logging=0` — CIG profiling and RAD telemetry off
 - 174 active CVars, backed by official Lumberyard CVarGroups tier data
 
 ## FAQ
