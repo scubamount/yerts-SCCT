@@ -1,6 +1,17 @@
 # Yerts SCCT — Star Citizen Config Tweaks
 
-High Quality (Tier 3) `user.cfg` for Star Citizen. Improves performance, reduces stutters, cuts unnecessary post-processing, and lowers software overhead. All CVars capped at CIG's official High preset values so the engine won't silently push your settings past High on powerful hardware.
+## The Problem
+
+Star Citizen exposes only a handful of video settings in the launcher, but the engine reads **hundreds of hidden variables** at launch — CVars that aren't reachable through any in-game menu. The launcher silently applies its own preset values for many of these, often selecting Very High or Ultra on powerful hardware even when your Graphics slider is set to High. There's no UI to fix this. The only way is to write a `user.cfg` and override them yourself.
+
+## What This Does
+
+- **Improves performance** by capping every subsystem at CIG's official High (tier 3) preset
+- **Reduces stutters** via the streaming/preload pipeline (`e_PreloadMaterials`, `e_StatObjPreload`, `sys_PakStreamCache`, `sys_preload`, `e_StreamCgf`)
+- **Cuts unnecessary post-processing** (motion blur, depth of field, film grain, chromatic aberration, sharpening, lens flares, color grading, vignette)
+- **Lowers software overhead** — lessening these effects noticeably improves gameplay smoothness in the map and in Mobiglas, where dropped frames are most visible
+- Logs, profiling, and telemetry all disabled
+- 174 active CVars, individually traced and cross-checked against CIG's official tier data
 
 ## Setup
 
@@ -11,30 +22,12 @@ High Quality (Tier 3) `user.cfg` for Star Citizen. Improves performance, reduces
    Example: `E:\Games\Star Citizen\StarCitizen\LIVE\user.cfg`
 
 2. In-game settings:
-   - Settings  Graphics  overall Quality  **High**
+   - Settings → Graphics → overall Quality → **High**
    - **Disable** all post-processing: Motion Blur, Film Grain, Chromatic Aberration, Sharpening
    - **Disable** in-game VSync
    - Use **Fullscreen** (not borderless or windowed)
 
 That's it.
-
-## What's Inside
-
-**Performance & smoothness:**
-- 19 `sys_spec_*` hard-caps force every graphics subsystem to High (tier 3) — prevents the engine from silently selecting Very High/Ultra behind your back
-- Streaming/preload pipeline enabled (`e_PreloadMaterials`, `e_StatObjPreload`, `sys_PakStreamCache`, `sys_preload`, `e_StreamCgf`) — reduces runtime asset streaming stutter
-- `e_occlusionlazyhideframes`, `r_shadowmaskstencilprepass`, `e_StatObjMerge`, `e_DynamicLightsMaxCount=32` — lower CPU draw-call overhead
-- `r_ConditionalRendering=2`, `r_CloudsUpdateAlways=0` — skip unnecessary GPU passes
-
-**Unnecessary post-processing removed:**
-- Motion blur, depth of field, film grain, chromatic aberration, lens flares, color grading, vignette — all off
-- `r_Sharpening=0` — no sharpening filter overhead
-- `r_HDRBloomRatio=0.15` — minimal bloom (prevents over-brightness while keeping glow)
-
-**System overhead minimized:**
-- All logging disabled (`r_Log=0`, `r_ProfileGPU=0`, `r_gpumarkers=0`, `r_DisplayInfo=0`)
-- `sys_cigprofile_json_enable_logging=0` + `sys_rad3_enable_logging=0` — CIG profiling and RAD telemetry off
-- 174 active CVars, individually traced and cross-checked against CIG's official tier data
 
 ## How This Was Built
 
