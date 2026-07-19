@@ -31,7 +31,9 @@ That's it.
 
 ## How This Was Built
 
-Every CVar was sourced by decompiling the game's `data.p4k` archive and extracting CIG's official `CVarGroups` presets — the hidden tier tables the engine uses to map Low/Medium/High/Very High/Ultra quality levels to individual CVars. Each line was cross-checked against its tier group to confirm it stays within the High (tier 3) boundary and is whitelisted by the engine.
+There are various console variables you can view in-game via the console, and there's also a separate set documented in the legacy CryEngine 3 reference material — but neither is fully accurate for Star Citizen. The truth lives in the game files themselves.
+
+Every CVar in this config was sourced by **decompiling the game's `data.p4k` archive** and extracting the hidden `CVarGroups` XML presets — the tier tables the engine uses internally to map Low/Medium/High/Very High/Ultra quality levels to individual CVars. Each extracted line was then researched individually to determine what it actually controls and whether it can be safely enabled, disabled, or optimized on Star Citizen's modern build. Only CVars confirmed whitelisted by the engine and within the official High (tier 3) preset made it into this config.
 
 ## FAQ
 
@@ -47,3 +49,7 @@ Yes. Strip read-only (`attrib -R`), edit, re-apply (`attrib +R`). Comments in th
 ## Version
 
 0.1 — 2026-07-19
+
+## Disclaimer
+
+Yes — some of the values in this config do match what the in-game settings already apply by default. That is intentional. The goal of this config is **consistency across various systems** so that everyone testing it starts from the same baseline, regardless of GPU, driver, or launcher behavior. Future tweaks and benchmarks can then be measured against this known-good High preset without unwanted drift from auto-detected Very High/Ultra values silently contaminating the results.
