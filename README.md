@@ -10,7 +10,11 @@ High Quality (Tier 3) `user.cfg` for Star Citizen. Improves performance, reduces
    ```
    Example: `E:\Games\Star Citizen\StarCitizen\LIVE\user.cfg`
 
-2. In-game: Settings → Graphics → overall Quality → **High**
+2. In-game settings:
+   - Settings  Graphics  overall Quality  **High**
+   - **Disable** all post-processing: Motion Blur, Film Grain, Chromatic Aberration, Sharpening
+   - **Disable** in-game VSync
+   - Use **Fullscreen** (not borderless or windowed)
 
 That's it.
 
