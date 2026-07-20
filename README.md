@@ -1,5 +1,9 @@
 # Yerts SCCT — Star Citizen Config Tweaks
 
+*This config does not override any keybinds or gameplay configurations in your settings.*
+
+## The Problem
+
 ## The Problem
 
 Star Citizen exposes only a handful of video settings in the launcher, but the engine reads **hundreds of hidden variables** at launch — CVars that aren't reachable through any in-game menu. The launcher silently applies its own preset values for many of these, often selecting Very High or Ultra on powerful hardware even when your Graphics slider is set to High. There's no UI to fix this. The only way is to write a `user.cfg` and override them yourself.
