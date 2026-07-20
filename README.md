@@ -4,7 +4,7 @@
   <a href="https://github.com/scubamount/yerts-SCCT/stargazers"><img src="https://img.shields.io/github/stars/scubamount/yerts-SCCT?style=social" alt="Stars"></a>
   <img src="https://img.shields.io/badge/game-Star%20Citizen-1B1C1D" alt="Star Citizen">
   <img src="https://img.shields.io/badge/preset-High%20(tier%203)-2297E3" alt="High preset">
-  <img src="https://img.shields.io/badge/CVars-174%20active-orange" alt="174 CVars">
+  <img src="https://img.shields.io/badge/CVars-177%20active-orange" alt="177 CVars">
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ Beyond the preset-drift problem, there's a deeper issue: many of these hidden va
 | **Telemetry / profiling** | All logging disabled (`r_Log=0`, `r_ProfileGPU=0`, `r_gpumarkers=0`, `r_DisplayInfo=0`), CIG profiling and RAD telemetry off |
 | **Tier hard-caps** | 19 `sys_spec_*` entries force every graphics subsystem to High — prevents auto-detect from drifting on powerful hardware |
 
-**174 active CVars** — individually traced and cross-checked against CIG's official tier data.
+**177 active CVars** — individually traced and cross-checked against CIG's official tier data.
 
 ## Setup
 
@@ -137,7 +137,7 @@ CIG gates which CVars `user.cfg` is allowed to set. The in-game console bypasses
 
 ## Version
 
-0.1 — 2026-07-19
+0.2 — 2026-07-19
 
 ## Disclaimer
 
