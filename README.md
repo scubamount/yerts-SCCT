@@ -4,8 +4,6 @@
 
 ## The Problem
 
-## The Problem
-
 Star Citizen exposes only a handful of video settings in the launcher, but the engine reads **hundreds of hidden variables** at launch — CVars that aren't reachable through any in-game menu. The launcher silently applies its own preset values for many of these, often selecting Very High or Ultra on powerful hardware even when your Graphics slider is set to High. There's no UI to fix this. The only way is to write a `user.cfg` and override them yourself.
 
 Beyond the preset-drift problem, there's a deeper issue: many of these hidden variables are **software-overhead liabilities** that reduce performance linearly on every system — high-end and low-end alike. Post-processing passes, redundant GPU conditionals, always-on volumetric clouds, raymarch step counts, telemetry and profiling hooks — none of these are exposed in the launcher, but they all carry a per-frame cost that compounds as your scene gets busier. We dig into these, find the optimizations CIG never gave you a UI for, disable what hurts and enable what helps.
