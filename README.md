@@ -11,7 +11,6 @@
   <a href="#what-this-does">What&nbsp;It&nbsp;Does</a> &middot;
   <a href="#vram-optional-8gb-gpus">VRAM-Optional</a> &middot;
   <a href="#setup">Setup</a> &middot;
-  <a href="#verifying-it-worked">Verifying&nbsp;It&nbsp;Worked</a> &middot;
   <a href="#how-this-was-built">How&nbsp;This&nbsp;Was&nbsp;Built</a> &middot;
   <a href="#faq">FAQ</a> &middot;
   <a href="#troubleshooting">Troubleshooting</a> &middot;
@@ -83,53 +82,12 @@ The cfg has a dedicated comment block at the top with these instructions inline.
 
 That's it.
 
-## Verifying It Worked
-
-The engine secretly vetoes CVars that aren't on its whitelist — and you can't tell from the UI which ones got through. There are two real tests:
-
-### Test 1 — Check the Game.log for rejections
-
-After booting the game, open the latest log in your LIVE folder:
-```
-<StarCitizen>\LIVE\logbackups\Game Build(...).log
-```
-Search for `IGNORING`. Every line is a CVar you set that the engine silently rejected:
-
-```
-[CVARS]: [CHANGED] ... variable [r.PlanetTerrain.VirtualTexture.XXX] is marked [Not Whitelisted] ... IGNORING
-```
-
-Any CVar that does **not** appear was accepted at cfg load.
-
-### Test 2 — Check the runtime value in-game
-
-Open the in-game console (default: `` ` `` key) and type just the CVar name with no value:
-```
-r_MotionBlur
-```
-The console prints the **current runtime value**. If it shows what you wrote in `user.cfg`, your setting held. If it shows a different value, the engine accepted the cfg value at load but something downstream overwrote it (in-game menu, profile sync, etc.).
-
-A handful of anchor CVars worth sanity-checking:
-```
-r_MotionBlur
-r_VSync
-e_PreloadMaterials
-sys_PakStreamCache
-e_ObjQuality
-q_ShaderGeneral
-e_ObjShadowCastSpec
-r_TexturesStreamingResidencyEnabled
-```
-
-If those print the values you wrote, the cfg is fully applied.
-
-> **Note on whitelist vs. console**: A CVar can be marked `[Not Whitelisted]` for `user.cfg` loading *and still be settable from the in-game console*. The whitelist only governs file loading — the console bypasses it (with its own permission model). So `pl_ground.debugDivergence=0` works when typed in the console but gets rejected if put in `user.cfg`. There's no workaround short of CIG adding it to the whitelist.
 
 ## How This Was Built
 
 There are various console variables you can view in-game via the console, and there's also a separate set documented in the legacy CryEngine 3 reference material — but neither is fully accurate for Star Citizen. The truth lives in the game files themselves.
 
-Every CVar in this config was sourced by **decompiling the game's `data.p4k` archive** and extracting the hidden `CVarGroups` XML presets — the tier tables the engine uses internally to map Low/Medium/High/Very High/Ultra quality levels to individual CVars. Each extracted line was then researched individually to determine what it actually controls and whether it can be safely enabled, disabled, or optimized on Star Citizen's modern build. Only CVars confirmed whitelisted by the engine and within the official High (tier 3) preset made it into this config.
+Every CVar in this config was sourced by **decompiling the game's `data.p4k` archive** and extracting the hidden `CVarGroups` XML presets — the tier tables the engine uses internally to map Low/Medium/High/Very High/Ultra quality levels to individual CVars. Each extracted line was then researched individually to determine what it actually controls and whether it can be safely enabled, disabled, or optimized on Star Citizen's modern build. Only CVars that loaded successfully at runtime and stayed within the official High (tier 3) preset made it into this config.
 
 ## FAQ
 
@@ -145,19 +103,18 @@ No — the file has read-only attributes. Star Citizen reads but doesn't overwri
 **Can I tweak it?**  
 Yes. Strip read-only (`attrib -R`), edit, re-apply (`attrib +R`). Comments in the file explain every section.
 
-**Why is some CVar I want marked `[Not Whitelisted]` in the Game.log?**  
-CIG gates which CVars `user.cfg` is allowed to set. The in-game console bypasses this gate (with its own permission model), so the same CVar may work as a console command but still be rejected from the cfg. Nothing you can do about it short of CIG adding it to the whitelist — best you can do is document it in a commented-out line.
+
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | **Game doesn't show improvements after install** | Verify the cfg is in `<StarCitizen>\LIVE\user.cfg` (not `PTU\` or `EPTU\`), not left in read-only mode off, and that you restarted the game after copying |
-| **`Game.log` shows many `IGNORING` entries** | Normal — the engine also rejects CVars from CIG's own preset application. Only worry about entries for CVars you actually put in `user.cfg` |
+| **Settings drift back to Very High after a play session** | The in-game Graphics menu was changed; menu changes overwrite `user.cfg` when you click Apply. Re-copy the cfg or strip read-only to edit, then re-apply `attrib +R` |
 | **Config changes don't apply after editing** | You probably still had the game open when you edited. Close the game, edit the cfg, re-apply `attrib +R`, then relaunch |
 | **Frame time is worse, not better** | Some CVars interact (e.g. `r_TexturesStreamingResidencyEnabled` requires enough VRAM). If you're on an 8GB GPU, disable the VRAM-OPTIONAL block at the top of the cfg |
 | **VRAM usage is too high (8GB GPU hitting 9GB+)** | Open the cfg, change the 6 CVars in the `VRAM-OPTIONAL` block at the top from `1` to `0` — saves ~1.0–2.8GB |
-| **`pl_ground.debugDivergence` appears as IGNORING in log** | Expected — that CVar is not whitelisted for `user.cfg` loading. Only works via in-game console. Leave it as a commented-out `#` line in the cfg |
+
 | **Config disappears after RSI Launcher repair** | The launcher may wipe `user.cfg` on repair. Re-copy from this repo's release and re-apply `attrib +R` |
 
 ## Changelog
