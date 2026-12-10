@@ -138,6 +138,10 @@ Yes. Strip read-only (`attrib -R`), edit, re-apply (`attrib +R`). Comments in th
 
 Yes — some of the values in this config do match what the in-game settings already apply by default. That is intentional. The goal of this config is **consistency across various systems** so that everyone testing it starts from the same baseline, regardless of GPU, driver, or launcher behavior. Future tweaks and benchmarks can then be measured against this known-good High preset without unwanted drift.
 
+## License
+
+The original configuration edits and documentation are licensed under the [MIT License](LICENSE). This license does not grant rights to any third-party game material or trademarks.
+
 ---
 
 <p align="center">
